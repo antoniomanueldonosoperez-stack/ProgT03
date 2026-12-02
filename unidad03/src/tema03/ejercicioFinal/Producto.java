@@ -66,11 +66,30 @@ public class Producto {
 
 	public void aplicarDescuento(Double porcentaje) {
 		if (porcentaje == null || porcentaje < 0.1 || porcentaje > 0.9) {
-			throw new IllegalArgumentException("El porcentaje debe estar entre 0.01 y 0.09");
+			throw new IllegalArgumentException("El porcentaje debe estar entre 0.1 y 0.9");
 		}
 
 		Double descuento = porcentaje * precio;
-		precio = precio / descuento;
+		precio = precio - descuento;
+	}
+
+	public void vender(Integer cantidad) {
+		if (cantidad == null || cantidad <= 0) {
+			throw new IllegalArgumentException("La cantidad no puede ser null ni menor o igual que 0");
+		}
+		if (stock == null) {
+			throw new IllegalArgumentException("El stock no puede ser null");
+		}
+		if (cantidad > stock) {
+			throw new IllegalArgumentException("La cantidad no puede ser mayor que el stock");
+		}
+
+		stock -= cantidad;
+	}
+
+	@Override
+	public String toString() {
+		return "Producto [id=" + id + ", nombre=" + nombre + ", precio=" + precio + ", stock=" + stock + "]";
 	}
 
 }
