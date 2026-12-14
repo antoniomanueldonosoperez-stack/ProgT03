@@ -29,7 +29,8 @@ public class Huesped {
 
 		String codigo = codigoCliente.trim().toUpperCase();
 
-		if (codigo.length() != 8 || !codigo.startsWith("CLI-") || !(codigo.endsWith("ES") || codigo.endsWith("PT"))) {
+		if (codigo.length() != 8 || !codigo.startsWith("CLI-")
+				|| !(codigo.endsWith("ES") || codigo.endsWith("PT"))) {
 			throw new IllegalArgumentException("Código de cliente no válido (ejemplo: CLI-01ES)");
 		}
 
@@ -81,6 +82,12 @@ public class Huesped {
 			throw new IllegalArgumentException("La categoría no puede ser null");
 		}
 
-	}
+		String cat = categoria.trim().toUpperCase();
 
+		if (!cat.equals("ESTANDAR") && !cat.equals("GOLD") && !cat.equals("PLATINUM")) {
+			throw new IllegalArgumentException("La categoría debe ser ESTANDAR, GOLD o PLATINUM");
+		}
+
+		this.categoria = cat;
+	}
 }
