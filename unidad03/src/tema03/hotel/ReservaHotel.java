@@ -2,8 +2,6 @@ package tema03.hotel;
 
 import java.time.LocalDate;
 
-import java.time.LocalDateTime;
-
 public class ReservaHotel {
 
 	public static final Double PRECIO_BASE = 80.0;
